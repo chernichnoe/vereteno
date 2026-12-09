@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Редактор сайта - Черничное веретено</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="assets/logo-mark.png" alt="" width="44" height="52">
+        <div>
+          <h1>Черничное веретено</h1>
+          <p>Редактор сайта</p>
+        </div>
+      </div>
+
+      <p class="auth-desc">
+        Чтобы менять тексты, цены, фото и отзывы прямо на сайте, откройте свою личную ссылку-ключ. Для проверки на компьютере можно войти без публикации.
+      </p>
+
+      <button type="button" id="btn-local-mode" class="btn btn-primary btn-full">
+        Открыть в режиме проверки (без публикации)
+      </button>
+
+      <details class="auth-details">
+        <summary>Настройки подключения к сайту</summary>
+        <div class="auth-form">
+          <label>
+            <span>Ключ доступа</span>
+            <input type="password" id="auth-token" placeholder="Вставьте ключ доступа">
+          </label>
+          <label>
+            <span>Адрес проекта</span>
+            <input type="text" id="auth-repo" placeholder="username/repo">
+          </label>
+          <label>
+            <span>Ветка</span>
+            <input type="text" id="auth-branch" value="main">
+          </label>
+          <button type="button" id="btn-connect-gh" class="btn btn-secondary btn-full">Подключить и войти</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div id="editor-screen" class="editor-screen" hidden>
+    <header class="admin-header">
+      <div class="admin-header__left">
+        <img src="assets/logo-mark.png" alt="" width="32" height="38">
+        <div>
+          <strong>Редактор сайта</strong>
+          <span id="mode-badge" class="mode-badge">Режим проверки</span>
+        </div>
+      </div>
+
+      <div class="admin-header__right">
+        <span id="save-status" class="save-status">Готово к работе</span>
+        <button type="button" id="btn-preview" class="btn btn-secondary">Предпросмотр</button>
+        <button type="button" id="btn-download" class="btn btn-secondary">Скачать резервную копию (data.json)</button>
+        <button type="button" id="btn-save" class="btn btn-primary">Сохранить на сайте</button>
+      </div>
+    </header>
+
+    <nav class="admin-tabs" id="admin-tabs" aria-label="Разделы редактора">
+      <button type="button" class="tab-btn is-active" data-tab="theme">Оформление и акции</button>
+      <button type="button" class="tab-btn" data-tab="hero">Первый экран и «Что я пеку»</button>
+      <button type="button" class="tab-btn" data-tab="works">Мои работы</button>
+      <button type="button" class="tab-btn" data-tab="order">Как заказать и цены</button>
+      <button type="button" class="tab-btn" data-tab="about">О мастере</button>
+      <button type="button" class="tab-btn" data-tab="reviews">Отзывы</button>
+      <button type="button" class="tab-btn" data-tab="contacts">Контакты и подвал</button>
+    </nav>
+
+    <main class="admin-main">
+      <!-- Tab: Theme & Season -->
+      <section class="tab-panel" data-panel="theme">
+        <h2>Оформление, полоса акций и эффекты</h2>
+        <div class="form-grid">
+          <label>
+            <span>Цветовая тема сайта</span>
+            <select id="field-theme">
+              <option value="forest">Ночной лес (оригинал из макета)</option>
+              <option value="warm">Тёплая выпечка</option>
+              <option value="berry">Черничный джем</option>
+            </select>
+          </label>
+          <label>
+            <span>Сезонный эффект</span>
+            <select id="field-season-effect">
+              <option value="none">Без эффекта</option>
+              <option value="snow">Мягкий снег</option>
+              <option value="petals">Лепестки</option>
+              <option value="glow">Тёплое свечение</option>
+              <option value="confetti">Праздничное конфетти</option>
+            </select>
+          </label>
+        </div>
+        <div class="card-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="field-banner-enabled">
+            <span>Показывать верхнюю полосу объявлений / акций</span>
+          </label>
+          <label class="mt-12">
+            <span>Текст полосы объявлений</span>
+            <input type="text" id="field-banner-text" placeholder="Например: Открыта запись на новогодние наборы">
+          </label>
+        </div>
+      </section>
+
+      <!-- Tab: Hero & Categories -->
+      <section class="tab-panel" data-panel="hero" hidden>
+        <h2>Первый экран</h2>
+        <div class="card-box">
+          <div class="form-grid">
+            <label>
+              <span>Надзаголовок</span>
+              <input type="text" data-bind="hero.kicker">
+            </label>
+            <label>
+              <span>Кнопка</span>
+              <input type="text" data-bind="hero.ctaText">
+            </label>
+            <label>
+              <span>Заголовок - строка 1</span>
+              <input type="text" data-bind="hero.titleLine1">
+            </label>
+            <label>
+              <span>Заголовок - строка 2</span>
+              <input type="text" data-bind="hero.titleLine2">
+            </label>
+          </div>
+          <label class="mt-12">
+            <span>Подзаголовок</span>
+            <textarea rows="2" data-bind="hero.subtitle"></textarea>
+          </label>
+        </div>
+
+        <h2 class="mt-24">Блок «Что я пеку»</h2>
+        <div class="card-box">
+          <div class="form-grid">
+            <label>
+              <span>Заголовок блока</span>
+              <input type="text" data-bind="categories.heading">
+            </label>
+            <label>
+              <span>Подзаголовок блока</span>
+              <input type="text" data-bind="categories.subtitle">
+            </label>
+          </div>
+        </div>
+        <div id="categories-list" class="items-list mt-16"></div>
+      </section>
+
+      <!-- Tab: Works -->
+      <section class="tab-panel" data-panel="works" hidden>
+        <div class="panel-head">
+          <h2>Мои работы</h2>
+          <button type="button" id="btn-add-work" class="btn btn-primary btn-sm">+ Добавить работу</button>
+        </div>
+        <div class="card-box">
+          <div class="form-grid">
+            <label>
+              <span>Заголовок секции</span>
+              <input type="text" data-bind="works.heading">
+            </label>
+            <label>
+              <span>Текст кнопки под галереей</span>
+              <input type="text" data-bind="works.ctaText">
+            </label>
+          </div>
+          <label class="mt-12">
+            <span>Подзаголовок секции</span>
+            <textarea rows="2" data-bind="works.subtitle"></textarea>
+          </label>
+        </div>
+        <div id="works-list" class="items-list mt-16"></div>
+      </section>
+
+      <!-- Tab: Order & Prices -->
+      <section class="tab-panel" data-panel="order" hidden>
+        <h2>Как заказать</h2>
+        <div class="card-box">
+          <div class="form-grid">
+            <label>
+              <span>Заголовок секции</span>
+              <input type="text" data-bind="order.heading">
+            </label>
+            <label>
+              <span>Подзаголовок</span>
+              <input type="text" data-bind="order.subtitle">
+            </label>
+          </div>
+        </div>
+        <div id="steps-list" class="items-list mt-16"></div>
+
+        <div class="panel-head mt-24">
+          <h2>Цены</h2>
+          <button type="button" id="btn-add-price" class="btn btn-primary btn-sm">+ Добавить категорию цены</button>
+        </div>
+        <div class="card-box">
+          <label>
+            <span>Надзаголовок блока цен</span>
+            <input type="text" data-bind="order.pricesEyebrow">
+          </label>
+          <div id="prices-list" class="items-list mt-16"></div>
+          <label class="mt-12">
+            <span>Примечание под ценами</span>
+            <textarea rows="2" data-bind="order.priceNote"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- Tab: About -->
+      <section class="tab-panel" data-panel="about" hidden>
+        <h2>О мастере</h2>
+        <div class="card-box">
+          <div class="form-grid">
+            <label>
+              <span>Надзаголовок</span>
+              <input type="text" data-bind="about.eyebrow">
+            </label>
+            <label>
+              <span>Заголовок</span>
+              <input type="text" data-bind="about.heading">
+            </label>
+          </div>
+          <label class="mt-12">
+            <span>Абзац 1</span>
+            <textarea rows="3" id="field-about-p1"></textarea>
+          </label>
+          <label class="mt-12">
+            <span>Абзац 2</span>
+            <textarea rows="3" id="field-about-p2"></textarea>
+          </label>
+          <label class="mt-12">
+            <span>Рукописная подпись</span>
+            <input type="text" data-bind="about.signature">
+          </label>
+          <div class="photo-uploader mt-16">
+            <img id="about-photo-preview" src="assets/master-dasha.jpg" alt="" class="photo-thumb">
+            <div>
+              <label class="btn btn-secondary btn-sm file-btn">
+                Заменить фото мастера
+                <input type="file" id="about-photo-input" accept="image/*" hidden>
+              </label>
+              <p class="hint">Фото автоматически сожмётся перед сохранением</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Reviews -->
+      <section class="tab-panel" data-panel="reviews" hidden>
+        <div class="panel-head">
+          <h2>Отзывы</h2>
+          <button type="button" id="btn-add-review" class="btn btn-primary btn-sm">+ Добавить отзыв</button>
+        </div>
+        <div class="card-box">
+          <label>
+            <span>Заголовок секции</span>
+            <input type="text" data-bind="reviews.heading">
+          </label>
+        </div>
+        <div id="reviews-list" class="items-list mt-16"></div>
+      </section>
+
+      <!-- Tab: Contacts & Footer -->
+      <section class="tab-panel" data-panel="contacts" hidden>
+        <h2>Блок «Расскажите про ваш праздник»</h2>
+        <div class="card-box">
+          <label>
+            <span>Заголовок</span>
+            <input type="text" data-bind="cta.heading">
+          </label>
+          <label class="mt-12">
+            <span>Описание</span>
+            <textarea rows="2" data-bind="cta.subtitle"></textarea>
+          </label>
+          <div class="panel-head mt-16">
+            <strong>Кнопки связи в этом блоке</strong>
+            <button type="button" id="btn-add-cta-button" class="btn btn-primary btn-sm">+ Добавить кнопку</button>
+          </div>
+          <div id="cta-buttons-list" class="items-list mt-12"></div>
+        </div>
+
+        <h2 class="mt-24">Контакты и ссылки</h2>
+        <div class="card-box">
+          <div class="form-grid">
+            <label>
+              <span>Телефон</span>
+              <input type="text" data-bind="contacts.phone">
+            </label>
+            <label>
+              <span>Самовывоз</span>
+              <input type="text" data-bind="contacts.pickupNote">
+            </label>
+            <label>
+              <span>Доставка</span>
+              <input type="text" data-bind="contacts.deliveryNote">
+            </label>
+            <label>
+              <span>Ник в Telegram (без @)</span>
+              <input type="text" data-bind="contacts.telegramUsername">
+            </label>
+            <label>
+              <span>Ссылка Telegram</span>
+              <input type="url" data-bind="contacts.telegramUrl">
+            </label>
+            <label>
+              <span>Ссылка ВКонтакте</span>
+              <input type="url" data-bind="contacts.vkUrl">
+            </label>
+          </div>
+          <label class="mt-12">
+            <span>Приветственное сообщение для Telegram</span>
+            <input type="text" data-bind="contacts.telegramPrefill">
+          </label>
+        </div>
+
+        <h2 class="mt-24">Подвал и юридическая информация</h2>
+        <div class="card-box">
+          <div class="form-grid">
+            <label>
+              <span>Название бренда</span>
+              <input type="text" data-bind="site.brandName">
+            </label>
+            <label>
+              <span>Подзаголовок бренда</span>
+              <input type="text" data-bind="site.brandSubtitle">
+            </label>
+          </div>
+          <label class="mt-12">
+            <span>Текст в подвале</span>
+            <input type="text" data-bind="site.footerCopy">
+          </label>
+          <label class="mt-12">
+            <span>Юридическая строка (ИП / Самозанятость / ИНН - пока пусто, скрыта на сайте)</span>
+            <input type="text" data-bind="site.legalInfo" placeholder="Например: Самозанятая Иванова Д.П., ИНН 540000000000">
+          </label>
+          <label class="mt-12">
+            <span>Строка для сносок (пока пусто, скрыта на сайте)</span>
+            <input type="text" data-bind="site.footnote" placeholder="Например: *Meta Platforms Inc. признана экстремистской организацией в РФ">
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js?v=3"></script>
+</body>
+</html>
