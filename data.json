@@ -1,8 +1,8 @@
 {
   "theme": "forest",
   "season": {
-    "effect": "snow",
-    "bannerEnabled": true,
+    "effect": "none",
+    "bannerEnabled": false,
     "bannerText": "Открыта запись на праздничные торты и наборы - уточняйте свободные даты в Telegram"
   },
   "site": {
