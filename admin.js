@@ -127,6 +127,21 @@ function stripPendingForExport(rawState) {
 }
 
 async function fetchInitialData() {
+  if (mode === "github" && ghConfig.token && ghConfig.repo) {
+    try {
+      const url = `https://api.github.com/repos/${ghConfig.repo}/contents/data.json?ref=${ghConfig.branch}&t=${Date.now()}`;
+      const res = await fetch(url, {
+        cache: "no-store",
+        headers: {
+          Authorization: `Bearer ${ghConfig.token}`,
+          Accept: "application/vnd.github.raw"
+        }
+      });
+      if (res.ok) return await res.json();
+    } catch (e) {
+      console.warn("GitHub API load fallback to local data.json", e);
+    }
+  }
   const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return await res.json();
