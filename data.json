@@ -1,7 +1,7 @@
 {
   "theme": "forest",
   "season": {
-    "effect": "snow",
+    "effect": "none",
     "bannerEnabled": true,
     "bannerText": "Открыта запись на праздничные торты и наборы - уточняйте свободные даты в Telegram"
   },
@@ -12,7 +12,7 @@
     "brandSubtitle": "МАСТЕРСКАЯ ВОЛШЕБНЫХ ДЕСЕРТОВ",
     "footerCopy": "Черничное веретено · пряники · зефир · торты",
     "legalInfo": "",
-    "footnote": "*gjodkfhghgkdjfh"
+    "footnote": ""
   },
   "contacts": {
     "phone": "+7 952 931 03 91",
@@ -210,11 +210,6 @@
       {
         "label": "Написать во ВКонтакте",
         "url": "https://vk.ru/chernichnoe.vereteno",
-        "style": "ghost"
-      },
-      {
-        "label": "Написать в Instagram*",
-        "url": "",
         "style": "ghost"
       }
     ]
