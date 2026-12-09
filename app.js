@@ -83,6 +83,22 @@ async function loadData() {
     }
   }
 
+  const gh = detectGitHubInfo();
+  if (gh) {
+    try {
+      const apiRes = await fetch(
+        `https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/data.json?ref=main&t=${Date.now()}`,
+        {
+          cache: "no-store",
+          headers: { Accept: "application/vnd.github.raw" }
+        }
+      );
+      if (apiRes.ok) return await apiRes.json();
+    } catch (e) {
+      console.warn("GitHub API data.json fallback to raw", e);
+    }
+  }
+
   const rawBase = getRawBaseUrl();
   if (rawBase) {
     try {
