@@ -840,7 +840,7 @@ button {
   position: relative;
   overflow: hidden;
   background-color: var(--bg-dark);
-  padding: 96px 0 420px;
+  padding: 96px 0 clamp(420px, 32vw, 540px);
 }
 
 .about-inner {
@@ -902,23 +902,16 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 804px;
-  background: url("assets/illus-chanterelles.png") center bottom / 1280px 804px repeat-x;
+  bottom: clamp(-170px, -9vw, -60px);
+  height: auto;
   pointer-events: none;
   z-index: 2;
 }
 
 .about-chanterelles__img {
-  display: none;
-}
-
-@media (max-width: 1279px) {
-  .about-chanterelles {
-    height: 62.8125vw;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-  }
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .about-chanterelles__img {
@@ -1514,6 +1507,7 @@ button {
   .about-chanterelles {
     left: 50%;
     right: auto;
+    bottom: 0;
     transform: translateX(-50%);
     width: 640px;
     height: auto;
