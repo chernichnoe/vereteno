@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="forest">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Черничное веретено - торты, пряники и зефир ручной работы</title>
+  <meta name="description" content="Делаю на заказ в Новосибирске. Соберу десерт под ваш праздник - от эскиза до коробки.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&family=Caveat:wght@400;600&family=Forum&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+  <div id="preview-bar" class="preview-bar" hidden>
+    <span>Режим предпросмотра (черновик из админки)</span>
+    <button type="button" id="preview-exit" class="preview-bar__btn">Закрыть предпросмотр</button>
+  </div>
+
+  <div id="promo-banner" class="promo-banner" hidden>
+    <span id="promo-banner-text"></span>
+    <button type="button" id="promo-banner-close" class="promo-banner__close" aria-label="Скрыть объявление">×</button>
+  </div>
+
+  <canvas id="season-canvas" class="season-canvas" aria-hidden="true" hidden></canvas>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="Черничное веретено">
+        <img src="assets/logo-mark.png" alt="" class="brand-logo__mark" width="47" height="56">
+        <span class="brand-logo__text">
+          <span class="brand-logo__name" data-field="site.brandName">ЧЕРНИЧНОЕ ВЕРЕТЕНО</span>
+          <span class="brand-logo__sub" data-field="site.brandSubtitle">МАСТЕРСКАЯ ВОЛШЕБНЫХ ДЕСЕРТОВ</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#works">Работы</a>
+        <a href="#order">Как заказать</a>
+        <a href="#about">О мастере</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a href="https://vk.ru/chernichnoe.vereteno" target="_blank" rel="noopener noreferrer" class="btn btn-ghost header-cta" id="header-cta" data-field="contacts.headerButtonText">Написать</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 & 02: Hero + Что я пеку -->
+    <section class="hero-bake-section">
+      <div class="hero-forest-bg" aria-hidden="true"></div>
+      <div class="hero-roots-wrap" aria-hidden="true">
+        <img src="assets/illus-roots.png" alt="" class="hero-roots-img">
+      </div>
+      <div class="hero-bake-gradient" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <img src="assets/logo-mark.png" alt="Черничное веретено" class="hero-emblem" width="120" height="144">
+        <p class="eyebrow eyebrow--gold" data-field="hero.kicker">ПРЯНИКИ · ЗЕФИР · ТОРТЫ</p>
+        <h1 class="hero-title">
+          <span data-field="hero.titleLine1">Торты, пряники и зефир</span><br>
+          <span data-field="hero.titleLine2">ручной работы</span>
+        </h1>
+        <p class="hero-lead" data-field="hero.subtitle">Делаю на заказ в Новосибирске. Соберу десерт под ваш праздник - от эскиза до коробки.</p>
+        <a href="#works" class="btn btn-gold hero-cta" data-field="hero.ctaText">Посмотреть работы</a>
+      </div>
+
+      <div class="container bake-section" id="bake">
+        <div class="section-head section-head--light">
+          <h2 class="section-title" data-field="categories.heading">Что я пеку</h2>
+          <p class="section-lead" data-field="categories.subtitle">Три вещи, которые умею делать по-настоящему хорошо.</p>
+        </div>
+        <div class="bake-grid" id="bake-grid"></div>
+      </div>
+    </section>
+
+    <!-- 03: Мои работы -->
+    <section class="works-section" id="works">
+      <div class="container">
+        <div class="motif-divider" aria-hidden="true">
+          <span class="motif-divider__line"></span>
+          <img src="assets/divider-motif.svg" alt="" class="motif-divider__icon" width="68" height="18">
+          <span class="motif-divider__line"></span>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title" data-field="works.heading">Мои работы</h2>
+          <p class="section-lead" data-field="works.subtitle">Каждый десерт делаю заново под повод и вкус - поэтому двух одинаковых не бывает.</p>
+        </div>
+
+        <div class="works-filters" id="works-filters" role="tablist" aria-label="Фильтр по категориям"></div>
+        <div class="works-grid" id="works-grid"></div>
+
+        <div class="works-actions">
+          <button type="button" class="btn btn-ghost-dark works-more-btn" id="works-more-btn" hidden>Показать ещё</button>
+          <a href="https://vk.ru/chernichnoe.vereteno" target="_blank" rel="noopener noreferrer" class="btn btn-gold works-cta" id="works-cta" data-field="works.ctaText">Обсудить свой заказ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: Как заказать -->
+    <section class="order-section" id="order">
+      <div class="order-pattern" aria-hidden="true"></div>
+      <div class="container order-inner">
+        <div class="order-head-card">
+          <h2 class="section-title section-title--light" data-field="order.heading">Как заказать</h2>
+          <p class="section-lead section-lead--muted" data-field="order.subtitle">Четыре шага от сообщения до коробки с тортом.</p>
+        </div>
+
+        <div class="steps-grid" id="steps-grid"></div>
+
+        <div class="prices-card">
+          <p class="eyebrow eyebrow--bronze" data-field="order.pricesEyebrow">СКОЛЬКО ЭТО СТОИТ</p>
+          <div class="prices-grid" id="prices-grid"></div>
+          <div class="prices-divider" aria-hidden="true"></div>
+          <p class="prices-note" data-field="order.priceNote">Итог зависит от сложности росписи, числа ярусов и срочности - точную цену назову после обсуждения. Заказ лучше оставить за 5-7 дней.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: О мастере -->
+    <section class="about-section" id="about">
+      <div class="container about-inner">
+        <div class="about-photo-wrap">
+          <img src="assets/master-dasha.jpg" alt="Мастер Даша" class="about-photo" id="about-photo" loading="lazy">
+        </div>
+        <div class="about-text-col">
+          <p class="eyebrow eyebrow--bronze" data-field="about.eyebrow">О МАСТЕРСКОЙ</p>
+          <h2 class="section-title section-title--light about-title" data-field="about.heading">Привет, я Даша</h2>
+          <div class="about-paragraphs" id="about-paragraphs"></div>
+          <p class="about-signature" data-field="about.signature">с любовью из леса</p>
+        </div>
+      </div>
+      <div class="about-chanterelles" aria-hidden="true">
+        <img src="assets/illus-chanterelles.png" alt="" class="about-chanterelles__img" loading="lazy">
+      </div>
+    </section>
+
+    <!-- 06: Отзывы -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="motif-divider" aria-hidden="true">
+          <span class="motif-divider__line"></span>
+          <img src="assets/divider-motif.svg" alt="" class="motif-divider__icon" width="68" height="18">
+          <span class="motif-divider__line"></span>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title" data-field="reviews.heading">Что говорят</h2>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid"></div>
+      </div>
+    </section>
+
+    <!-- 07: Заказ и контакты -->
+    <section class="contacts-section" id="contacts">
+      <div class="container contacts-inner">
+        <div class="motif-divider" aria-hidden="true">
+          <span class="motif-divider__line"></span>
+          <img src="assets/divider-motif.svg" alt="" class="motif-divider__icon" width="68" height="18">
+          <span class="motif-divider__line"></span>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title" data-field="cta.heading">Расскажите про ваш праздник</h2>
+          <p class="section-lead" data-field="cta.subtitle">Напишите в удобный мессенджер - отвечаю в течение дня. Можно сразу с датой, поводом и картинкой-референсом: так посчитаю быстрее.</p>
+        </div>
+
+        <div class="contacts-buttons" id="contacts-buttons">
+          <a href="https://t.me/my_life_di" target="_blank" rel="noopener noreferrer" class="btn btn-gold">Написать в Telegram</a>
+          <a href="https://vk.ru/chernichnoe.vereteno" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">Написать во ВКонтакте</a>
+        </div>
+
+        <p class="contacts-meta" id="contacts-meta"></p>
+      </div>
+      <div class="contacts-flyagaric" aria-hidden="true">
+        <img src="assets/illus-flyagaric.png" alt="" class="contacts-flyagaric__img" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand-logo" aria-label="Черничное веретено">
+        <img src="assets/logo-mark.png" alt="" class="brand-logo__mark" width="47" height="56">
+        <span class="brand-logo__text">
+          <span class="brand-logo__name" data-field="site.brandName">ЧЕРНИЧНОЕ ВЕРЕТЕНО</span>
+          <span class="brand-logo__sub" data-field="site.brandSubtitle">МАСТЕРСКАЯ ВОЛШЕБНЫХ ДЕСЕРТОВ</span>
+        </span>
+      </a>
+
+      <p class="footer-copy" data-field="site.footerCopy">Черничное веретено · пряники · зефир · торты</p>
+
+      <div class="footer-socials" id="footer-socials">
+        <a href="https://vk.ru/chernichnoe.vereteno" target="_blank" rel="noopener noreferrer" id="footer-vk">ВКонтакте</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://t.me/my_life_di" target="_blank" rel="noopener noreferrer" id="footer-tg">Telegram</a>
+      </div>
+    </div>
+    <p class="footer-legal" id="footer-legal" hidden></p>
+    <p class="footer-footnote" id="footer-footnote" hidden></p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Просмотр работы">
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Закрыть">×</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Предыдущая работа">‹</button>
+    <div class="lightbox__stage">
+      <img src="" alt="" class="lightbox__img" id="lightbox-img">
+      <div class="lightbox__caption">
+        <h3 class="lightbox__title" id="lightbox-title"></h3>
+        <p class="lightbox__meta" id="lightbox-meta"></p>
+      </div>
+    </div>
+    <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Следующая работа">›</button>
+  </div>
+
+  <!-- Telegram fallback toast -->
+  <div class="tg-toast" id="tg-toast" hidden role="status">
+    <p class="tg-toast__text">Если Telegram не открылся автоматически, скопируйте ник:</p>
+    <div class="tg-toast__actions">
+      <button type="button" class="btn btn-gold btn-sm" id="tg-copy-btn">Скопировать @my_life_di</button>
+      <a href="https://t.me/my_life_di" target="_blank" rel="noopener noreferrer" class="tg-toast__link" id="tg-fallback-link">Открыть в браузере →</a>
+      <button type="button" class="tg-toast__close" id="tg-toast-close" aria-label="Закрыть">×</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
